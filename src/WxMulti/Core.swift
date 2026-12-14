@@ -240,7 +240,6 @@ enum Core {
         var result: [Instance] = []
         let fm = FileManager.default
         let baseVersion = bundleVersion(baseApp)
-        let baseShort = shortVersion(baseApp)
 
         func make(_ appPath: String, isBase: Bool) -> Instance? {
             let name = (appPath as NSString).lastPathComponent
@@ -255,8 +254,8 @@ enum Core {
             let build = bundleVersion(appPath)
             let outdated = !isBase && real == wantId && build != baseVersion
             var version = shortVersion(appPath)
-            // 原版小版本升级时 4.2.0 可能不变、只有 build 变，这时带上 build 才看得出差别
-            if outdated && version == baseShort { version += " (\(build))" }
+            // 微信小版本升级时 4.2.0 可能不变、只有 build 变，所以一律带上 build
+            if !build.isEmpty { version += " (\(build))" }
             return Instance(
                 name: name,
                 appPath: appPath,

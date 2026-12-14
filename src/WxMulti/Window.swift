@@ -612,9 +612,7 @@ extension MainWindowController: NSTableViewDataSource, NSTableViewDelegate {
             // 落后于原版的副本用蓝色，和名称列的「可同步新版」呼应
             text.textColor = item.outdated ? .systemBlue : .secondaryLabelColor
             text.lineBreakMode = .byTruncatingTail
-            let cell = wrap(text, in: .left)
-            if !item.build.isEmpty { cell.toolTip = "Build \(item.build)" }
-            return cell
+            return wrap(text, in: .left)
 
         case "size":
             let text = NSTextField(labelWithString: item.dataSize)
